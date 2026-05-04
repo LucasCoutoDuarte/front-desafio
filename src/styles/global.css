@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ================== VARIABLES ================== */
+:root {
+  --brand-blue: #3B82C4;
+  --brand-teal: #4CAEB5;
+  --brand-green: #52A882;
+  --brand-mint: #D6F0EB;
+  --brand-sky: #DDEEFF;
+
+  --bg: #F7FAFB;
+  --surface: #FFFFFF;
+
+  --text-primary: #1A2E3A;
+  --text-secondary: #4A6478;
+  --text-muted: #8BA4B4;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.05);
+  --shadow-md: 0 10px 30px rgba(0,0,0,.08);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.12);
+
+  --font-display: 'Lora', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --transition: all 0.3s ease;
+}
+
+/* ================== RESET ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ================== TYPOGRAPHY ================== */
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* ================== LINKS ================== */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================== BUTTONS ================== */
+button {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-teal));
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn--outline {
+  border: 2px solid var(--brand-blue);
+  color: var(--brand-blue);
+  background: transparent;
+}
+
+.btn--outline:hover {
+  background: var(--brand-sky);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn--ghost:hover {
+  color: var(--brand-blue);
+}
+
+/* ================== FORM ================== */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #ddd;
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+}
+
+/* ================== AUTH (LOGIN/REGISTER) ================== */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.auth-box {
+  background: var(--surface);
+  padding: 40px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.auth-box h2 {
+  margin-bottom: 20px;
+}
+
+.auth-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-box button {
+  padding: 12px;
+  background: var(--brand-teal);
+  color: white;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.auth-box button:hover {
+  background: var(--brand-blue);
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+}
+
+.auth-box span {
+  color: var(--brand-blue);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ================== UTILITIES ================== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 768px) {
+  .auth-box {
+    padding: 25px;
+  }
+}
+
+/* CARD PSICÓLOGO */
+.card-psi {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card-psi:hover {
+  transform: translateY(-5px);
+}
+
+.card-psi h3 {
+  margin-bottom: 10px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.modal-msg {
+  font-size: 0.9rem;
+  margin: 10px 0;
+}
