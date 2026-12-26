@@ -7,6 +7,8 @@
 
 Interface web que conecta pessoas afetadas por desastres ambientais a psicólogos voluntários. O paciente pede ajuda ou agenda uma consulta, o psicólogo atende os casos mais urgentes primeiro e um administrador confere quem pode atender.
 
+**[Abrir a demonstração](https://lucascoutoduarte.github.io/front-desafio/)**: clique em **Entrar** e escolha um perfil. Os dados são fictícios e não é preciso criar conta.
+
 A API fica em outro repositório: [back-desafio](https://github.com/LucasCoutoDuarte/back-desafio) (Node.js, Express, PostgreSQL e Prisma).
 
 ![Página inicial do ApoioBem](docs/home.png)
@@ -15,7 +17,7 @@ A API fica em outro repositório: [back-desafio](https://github.com/LucasCoutoDu
 | --- | --- |
 | ![Lista de psicólogos com filtros](docs/psicologos.png) | ![Pedidos de ajuda ordenados por urgência](docs/pedidos.png) |
 
-## Veja funcionando em um minuto
+## Rode a demonstração no seu computador
 
 O modo demonstração usa dados fictícios no próprio navegador. Não precisa de back-end nem de banco.
 
