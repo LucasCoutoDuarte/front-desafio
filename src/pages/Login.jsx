@@ -1,89 +1,76 @@
-import { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
-import api from "../services/api";
-import { AuthContext } from "../context/AuthContext";
-import "../styles/global.css";
+import { useForm } from "react-hook-form";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import Button from "../components/Button";
+import Field from "../components/Field";
+import PageHeader from "../components/PageHeader";
+import { useAuth } from "../context/useAuth";
+import { useAction } from "../hooks/useAction";
+import { DEMO_PASSWORD, demoAccounts } from "../services/demo/accounts";
+import { email } from "../utils/rules";
+
+const demoMode = import.meta.env.MODE === "demo";
 
 export default function Login() {
-  const navigate = useNavigate();
-  const { login } = useContext(AuthContext);
-
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
+  const { user, login } = useAuth();
+  const location = useLocation();
+  const { register, handleSubmit, formState } = useForm({
+    defaultValues: { email: "", password: "" },
   });
+  const { run, pending, error } = useAction();
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const onSubmit = (credentials) => run(() => login(credentials));
 
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    setLoading(true);
-    setError("");
-
-    try {
-      const response = await api.post("/auth/login", form);
-
-      // salvar no contexto + localStorage
-      login(response.data);
-
-      // redirecionar
-      navigate("/dashboard");
-    } catch (err) {
-      setError(
-        err.response?.data?.error || "Erro ao fazer login"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  // volta para a página que pediu o login
+  if (user) {
+    return <Navigate to={location.state?.from ?? "/dashboard"} replace />;
+  }
 
   return (
-    <div className="auth-container">
-      <div className="auth-box">
-        <h2>Entrar</h2>
+    <div className="container auth">
+      <PageHeader title="Entrar" />
 
-        <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            name="email"
-            placeholder="Seu email"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
+      {demoMode && (
+        <div className="demo-accounts">
+          <p>Escolha um perfil para explorar:</p>
+          {demoAccounts.map((account) => (
+            <Button
+              key={account.email}
+              variant="outline"
+              disabled={pending}
+              onClick={() => onSubmit({ email: account.email, password: DEMO_PASSWORD })}
+            >
+              {account.label}
+            </Button>
+          ))}
+        </div>
+      )}
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Sua senha"
-            value={form.password}
-            onChange={handleChange}
-            required
-          />
+      <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <Field
+          label="Email"
+          type="email"
+          autoComplete="email"
+          error={formState.errors.email?.message}
+          {...register("email", email)}
+        />
+        <Field
+          label="Senha"
+          type="password"
+          autoComplete="current-password"
+          error={formState.errors.password?.message}
+          {...register("password", { required: "Informe sua senha" })}
+        />
 
-          {error && <p className="error">{error}</p>}
+        {error && <p className="alert alert--error" role="alert">{error}</p>}
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Entrando..." : "Entrar"}
-          </button>
-        </form>
+        <Button type="submit" disabled={pending}>
+          {pending ? "Entrando..." : "Entrar"}
+        </Button>
+      </form>
 
-        <p>
-          Não tem conta?{" "}
-          <span onClick={() => navigate("/register")}>
-            Cadastre-se
-          </span>
-        </p>
-      </div>
+      <p>
+        Não tem conta? <Link to="/register">Cadastre-se</Link>
+      </p>
     </div>
   );
 }

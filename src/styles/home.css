@@ -1,111 +1,143 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora&family=DM+Sans&display=swap');
-
-:root {
-  --brand-blue: #3B82C4;
-  --brand-teal: #4CAEB5;
-  --bg: #F7FAFB;
-  --text: #1A2E3A;
-}
-
-body {
-  margin: 0;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-}
-
-/* NAVBAR */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 20px;
-  background: white;
-}
-
-.navbar__links {
-  display: flex;
-  gap: 20px;
-}
-
-/* HERO */
+/* ABERTURA */
 .hero {
+  background: var(--brand-tint);
+}
+
+.hero__inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 60px;
   align-items: center;
+  gap: 2rem;
+  padding-block: 3.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.hero em {
+  color: var(--brand);
+}
+
+.hero__subtitle {
+  max-width: 34em;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
 
 .hero__image {
   width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-  border-radius: 16px;
 }
 
-/* STATS */
-.stats {
-  display: flex;
-  justify-content: space-around;
-  margin: 30px;
+/* COMO FUNCIONA */
+.steps {
+  padding-block: 4.5rem;
 }
 
-.stats__value {
-  color: var(--brand-blue);
-  font-size: 24px;
+.steps h2,
+.volunteer h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
 }
 
-/* STEPS */
-.steps__grid {
+.steps__thread {
+  display: block;
+  width: 100%;
+  margin-block: 1.5rem 1rem;
+}
+
+.steps__thread path {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: untangle 2.8s ease-in-out both;
+}
+
+@keyframes untangle {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.steps__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 2rem;
+  counter-reset: step;
 }
 
-.step-card {
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
-  text-align: center;
+.steps__list li {
+  counter-increment: step;
 }
 
-.step-card__img {
-  width: 72px;
-  height: 72px;
-  margin-bottom: 10px;
+.steps__list h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
 }
 
-/* PSI */
-.psi-section {
+.steps__list h3::before {
+  content: counter(step) ". ";
+  color: var(--brand);
+}
+
+.steps__list p {
+  color: var(--ink-soft);
+}
+
+/* VOLUNTÁRIOS */
+.volunteer {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.volunteer__inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 50px;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 3.5rem;
 }
 
-.psi-section__image {
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
+.volunteer__image {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--brand-tint);
 }
 
-/* FOOTER */
-.footer {
-  text-align: center;
-  padding: 20px;
+.volunteer p {
+  max-width: 34em;
+  margin-block: 1rem 1.75rem;
 }
 
-/* RESPONSIVO */
-@media (max-width: 768px) {
-  .hero,
-  .psi-section {
+@media (max-width: 860px) {
+  .hero__inner,
+  .volunteer__inner {
     grid-template-columns: 1fr;
-    text-align: center;
+    padding-block: 2.5rem;
   }
 
-  .steps__grid {
-    grid-template-columns: 1fr;
+  .steps {
+    padding-block: 3rem;
   }
 
-  .stats {
-    flex-direction: column;
-    align-items: center;
+  .steps__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .steps__list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }

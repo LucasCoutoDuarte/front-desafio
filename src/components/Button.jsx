@@ -1,16 +1,14 @@
 export default function Button({
-  children,
   type = "button",
   variant = "primary",
-  onClick,
+  className = "",
+  ...props
 }) {
   return (
     <button
       type={type}
-      onClick={onClick}
-      className={`btn btn--${variant}`}
-    >
-      {children}
-    </button>
+      className={`btn btn--${variant} ${className}`.trim()}
+      {...props}
+    />
   );
 }

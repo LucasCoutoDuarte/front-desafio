@@ -1,134 +1,106 @@
-import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import "../styles/home.css";
-
-// ASSETS
-import heroImg from "../assets/hero.png";
-import supportImg from "../assets/support.svg";
 import psychologistImg from "../assets/psychologist.svg";
-
-const stats = [
-  { value: "1.240+", label: "Atendimentos realizados" },
-  { value: "380+", label: "Psicólogos voluntários" },
-  { value: "95%", label: "Satisfação dos pacientes" },
-];
+import supportImg from "../assets/support.svg";
+import { useAuth } from "../context/useAuth";
+import "../styles/home.css";
 
 const steps = [
   {
-    title: "Cadastre-se",
-    desc: "Crie sua conta em minutos. É rápido, gratuito e seguro.",
+    title: "Conte o que aconteceu",
+    desc: "Crie sua conta e escreva um pedido de ajuda, com a urgência que você sente.",
   },
   {
-    title: "Encontre um psicólogo",
-    desc: "Veja profissionais disponíveis por cidade e especialidade.",
+    title: "Um psicólogo assume",
+    desc: "Os casos mais urgentes são vistos primeiro. Se preferir, escolha você o profissional.",
   },
   {
-    title: "Agende seu atendimento",
-    desc: "Escolha online ou presencial e confirme rapidamente.",
+    title: "Marquem um horário",
+    desc: "A consulta dura 60 minutos e pode ser online ou presencial.",
   },
   {
     title: "Receba apoio",
-    desc: "Converse com um profissional e cuide da sua saúde emocional.",
+    desc: "Converse no seu ritmo e acompanhe suas consultas em um só lugar.",
   },
 ];
 
 export default function Home() {
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    heroRef.current?.classList.add("hero--visible");
-  }, []);
+  const { user } = useAuth();
 
   return (
     <div className="home">
-      {/* NAVBAR */}
-      <nav className="navbar">
-        <div className="navbar__brand">
-          <span className="navbar__dot" />
-          <span className="navbar__logo">ApoioBem</span>
-        </div>
+      <title>ApoioBem | Apoio psicológico gratuito após desastres</title>
 
-        <ul className="navbar__links">
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#para-psicologos">Para psicólogos</a></li>
-        </ul>
+      <section className="hero">
+        <div className="container hero__inner">
+          <div>
+            <h1>
+              Depois do desastre, <em>alguém para conversar</em>
+            </h1>
+            <p className="hero__subtitle">
+              O ApoioBem conecta pessoas afetadas por desastres ambientais a psicólogos
+              voluntários. Gratuito, online ou presencial.
+            </p>
 
-        <div className="navbar__actions">
-          <Link to="/login" className="btn btn--ghost">Entrar</Link>
-          <Link to="/register" className="btn btn--primary">Cadastrar</Link>
-        </div>
-      </nav>
-
-      {/* HERO */}
-      <section className="hero" ref={heroRef}>
-        <div className="hero__content">
-          <span className="hero__badge">Apoio psicológico gratuito</span>
-
-          <h1 className="hero__title">
-            Suporte emocional para <br />
-            <em>quem mais precisa</em>
-          </h1>
-
-          <p className="hero__subtitle">
-            Conectamos vítimas de desastres ambientais a psicólogos voluntários.
-          </p>
-
-          <div className="hero__cta">
-            <Link to="/register" className="btn btn--primary">Preciso de ajuda</Link>
-            <Link to="/register" className="btn btn--outline">Sou psicólogo</Link>
+            <div className="hero__cta">
+              {user ? (
+                <Link to="/dashboard" className="btn btn--primary">Ir para minha área</Link>
+              ) : (
+                <>
+                  <Link to="/register" className="btn btn--primary">Preciso de apoio</Link>
+                  <Link to="/register?perfil=psicologo" className="btn btn--outline">
+                    Sou psicólogo(a)
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="hero__visual">
-          <img src={heroImg} alt="Apoio psicológico" className="hero__image" />
+          <img
+            src={supportImg}
+            alt="Ilustração de uma paciente conversando com uma psicóloga"
+            className="hero__image"
+          />
         </div>
       </section>
 
-      {/* STATS */}
-      <section className="stats">
-        {stats.map((s) => (
-          <div key={s.label} className="stats__item">
-            <span className="stats__value">{s.value}</span>
-            <span className="stats__label">{s.label}</span>
-          </div>
-        ))}
-      </section>
-
-      {/* STEPS */}
-      <section className="steps" id="como-funciona">
+      <section className="container steps">
         <h2>Como funciona</h2>
 
-        <div className="steps__grid">
-          {steps.map((step, i) => (
-            <div key={i} className="step-card">
-              <img src={supportImg} className="step-card__img" />
+        {/* o fio embaraçado se desfaz ao longo dos passos */}
+        <svg className="steps__thread" viewBox="0 0 1100 90" aria-hidden="true">
+          <path
+            pathLength="1"
+            d="M20 45c30-60 90-30 60 10s-80 20-50-20 100 0 60 35-90-15-30-45 90 50 40 55-50-60 10-60 60 55 110 40 60-50 100-30 10 60-30 45 10-60 70-45 60 45 120 25 60-35 110-20 60 25 120 15 80-15 140-8 120 3 230 3"
+          />
+        </svg>
+
+        <ol className="steps__list">
+          {steps.map((step) => (
+            <li key={step.title}>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* PSI SECTION */}
-      <section className="psi-section" id="para-psicologos">
-        <div>
-          <img src={psychologistImg} className="psi-section__image" />
-        </div>
-
-        <div>
-          <h2>Doe seu tempo, transforme vidas</h2>
-          <p>Ajude pessoas em momentos difíceis com apoio psicológico.</p>
-
-          <Link to="/register" className="btn btn--primary">
-            Quero ser voluntário
-          </Link>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="footer">
-        <p>© 2025 ApoioBem</p>
-      </footer>
+      {!user && (
+        <section className="volunteer">
+          <div className="container volunteer__inner">
+            <img src={psychologistImg} alt="" className="volunteer__image" />
+            <div>
+              <h2>Você é psicólogo(a)? Doe uma hora</h2>
+              <p>
+                Cadastre seu CRP, passe pela conferência da equipe e atenda quando puder. Você
+                escolhe quais casos assumir e pausa sua agenda quando precisar.
+              </p>
+              <Link to="/register?perfil=psicologo" className="btn btn--light">
+                Quero ser voluntário(a)
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
