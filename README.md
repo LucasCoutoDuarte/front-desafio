@@ -89,7 +89,9 @@ Os testes abrem as telas e interagem como uma pessoa faria: login, sessão venci
 
 ## Publicação
 
-O arquivo `vercel.json` já faz as rotas funcionarem na Vercel. Para publicar a demonstração, use `npm run build:demo` como comando de build. Para publicar com a API, defina `VITE_API_URL`.
+A cada push na `main`, o GitHub Actions gera a demonstração e publica no GitHub Pages ([pages.yml](.github/workflows/pages.yml)).
+
+Para publicar com a API, o arquivo `vercel.json` já faz as rotas funcionarem na Vercel. Basta definir `VITE_API_URL`.
 
 ## Próximos passos
 
